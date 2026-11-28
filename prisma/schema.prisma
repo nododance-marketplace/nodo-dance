@@ -704,9 +704,9 @@ model Business {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
-  members      BusinessMember[]
-  offerings    Offering[]
-  classPacks   ClassPack[]
+  members       BusinessMember[]
+  offerings     Offering[]
+  classPacks    ClassPack[]
   packPurchases PackPurchase[]
 }
 
@@ -792,8 +792,8 @@ model Reservation {
   guestToken String? // secure link token for guest access
   source     String        @default("ACCOUNT") // ACCOUNT | PACK | DROPIN | WAITLIST
   status     String        @default("CONFIRMED") // CONFIRMED | PENDING_PAYMENT | WAITLISTED | CANCELED | NO_SHOW | CHECKED_IN
-  paymentRef String? @unique // Order.id for paid drop-ins (M2)
-  order      Order?  @relation(fields: [paymentRef], references: [id], onDelete: SetNull)
+  paymentRef String?       @unique // Order.id for paid drop-ins (M2)
+  order      Order?        @relation(fields: [paymentRef], references: [id], onDelete: SetNull)
   packSpend  PackSpend?
   createdAt  DateTime      @default(now())
   updatedAt  DateTime      @updatedAt
