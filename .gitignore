@@ -38,6 +38,9 @@ next-env.d.ts
 prisma/*.db
 prisma/*.db-journal
 
+# Downloaded datasets (do not commit third-party databases)
+atlas/data/
+
 # Nodo Atlas (local proof-of-concept artifacts)
 .atlas-cache/
 .cache/

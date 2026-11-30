@@ -59,7 +59,10 @@ const DANCEUS_STYLE_TO_APP: Record<string, { styles: string[]; note: string }> =
  * { state, timeZone }. An unknown token means the calendar is skipped —
  * better to miss a city than to invent a timezone for it.
  */
-const AREA_TOKENS: Record<string, { state: string; stateName: string; timeZone: string }> = {
+/**
+ * Lowercase 2-letter state/metro tokens; shared with the lead-census ingests.
+ */
+export const AREA_TOKENS: Record<string, { state: string; stateName: string; timeZone: string }> = {
   al: { state: 'AL', stateName: 'Alabama', timeZone: 'America/Chicago' },
   ak: { state: 'AK', stateName: 'Alaska', timeZone: 'America/Anchorage' },
   az: { state: 'AZ', stateName: 'Arizona', timeZone: 'America/Phoenix' },
@@ -132,7 +135,8 @@ export interface WorldArea {
   suffix: string
 }
 
-const WORLD_COUNTRY_TOKENS: Record<string, WorldArea> = {
+/** World area registry — country token → ISO code, name, timezone, slug suffix. */
+export const WORLD_COUNTRY_TOKENS: Record<string, WorldArea> = {
   uk: { country: 'GB', countryName: 'United Kingdom', timeZone: 'Europe/London', suffix: 'uk' },
   germany: { country: 'DE', countryName: 'Germany', timeZone: 'Europe/Berlin', suffix: 'germany' },
   spain: { country: 'ES', countryName: 'Spain', timeZone: 'Europe/Madrid', suffix: 'spain' },
